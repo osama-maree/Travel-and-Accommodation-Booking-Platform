@@ -1,6 +1,5 @@
 import axios from "axios";
 import { store } from "../store";
-import { useDispatch } from "react-redux";
 import { logOut } from "../features/authSlice/authSlice";
 const axiosInstance = axios.create({
   baseURL:
@@ -24,9 +23,9 @@ axiosInstance.interceptors.request.use(
 axiosInstance.interceptors.response.use(
   (response) => response,
   (error) => {
-    const dispatch = useDispatch();
+    // This runs outside React, so it can't use the useDispatch hook: dispatch on the store directly.
     if (error.response && error.response.status === 401) {
-      dispatch(logOut());
+      store.dispatch(logOut());
     }
     return Promise.reject(error);
   }
